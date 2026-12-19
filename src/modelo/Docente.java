@@ -2,57 +2,86 @@ package modelo;
 
 import java.util.ArrayList;
 
+// RF-01, RF-06, RF-07, RF-10, RNF-06, DIS-02
 public class Docente {
     private String nombre;
     private ArrayList<Estudiante> estudiantes;
     private int notasRepetidas;
-    private double promedioTotal;
-    private double porcentajeAprobados;
-    private double porcentajeSuspensos;
-    private double porcentajeReprobados;
 
+    // RF-01, RNF-06, DIS-02
     public Docente(String nombre) {
         this.nombre = nombre;
         this.estudiantes = new ArrayList<>();
         this.notasRepetidas = 0;
-        for (int i = 1; i <= 30; i++) {
-            this.estudiantes.add(new Estudiante("estudiante" + i));
-        }
     }
 
+    // RF-01, RNF-06, DIS-02
+    public void agregarEstudiante(Estudiante estudiante) {
+        estudiantes.add(estudiante);
+    }
+
+    // RF-10, DIS-02
     public void incrementarNotasRepetidas() {
         notasRepetidas++;
     }
 
-    public void calcularResultadosCurso() {
-        double sumaPromedios = 0.0;
-        int aprobados = 0;
-        int suspensos = 0;
-        int reprobados = 0;
-
+    // RF-06, DIS-02
+    public double promedioTotal() {
+        double suma = 0.0;
         for (Estudiante e : estudiantes) {
-            sumaPromedios += e.getPromedio();
-            if ("Aprobado".equals(e.getEstado())) {
-                aprobados++;
-            } else if ("Suspenso".equals(e.getEstado())) {
-                suspensos++;
-            } else {
-                reprobados++;
-            }
+            suma += e.getPromedio();
         }
-
-        int total = estudiantes.size();
-        this.promedioTotal = sumaPromedios / total;
-        this.porcentajeAprobados = (aprobados / (double) total) * 100.0;
-        this.porcentajeSuspensos = (suspensos / (double) total) * 100.0;
-        this.porcentajeReprobados = (reprobados / (double) total) * 100.0;
+        return suma / estudiantes.size();
     }
 
-    public String getNombre() { return nombre; }
-    public ArrayList<Estudiante> getEstudiantes() { return estudiantes; }
-    public int getNotasRepetidas() { return notasRepetidas; }
-    public double getPromedioTotal() { return promedioTotal; }
-    public double getPorcentajeAprobados() { return porcentajeAprobados; }
-    public double getPorcentajeSuspensos() { return porcentajeSuspensos; }
-    public double getPorcentajeReprobados() { return porcentajeReprobados; }
+    // RF-07, DIS-02
+    public int contarEstado(String estado) {
+        int contador = 0;
+        for (Estudiante e : estudiantes) {
+            if (estado.equalsIgnoreCase(e.getEstado())) {
+                contador++;
+            }
+        }
+        return contador;
+    }
+
+    // RF-07, DIS-02
+    public double porcentajeAprobados() {
+        return (contarEstado("APROBADO") / (double) estudiantes.size()) * 100.0;
+    }
+
+    // RF-07, DIS-02
+    public double porcentajeSuspensos() {
+        return (contarEstado("SUSPENSO") / (double) estudiantes.size()) * 100.0;
+    }
+
+    // RF-07, DIS-02
+    public double porcentajeReprobados() {
+        return (contarEstado("REPROBADO") / (double) estudiantes.size()) * 100.0;
+    }
+
+    // RF-01, DIS-02
+    public String getNombre() { 
+    	return nombre; 
+    }
+
+    // RF-01, DIS-02
+    public void setNombre(String nombre) { 
+    	this.nombre = nombre;
+    }
+
+    // RF-01, RNF-06, DIS-02
+    public ArrayList<Estudiante> getEstudiantes() {
+    	return estudiantes; 
+    }
+
+    // RF-10, DIS-02
+    public int getNotasRepetidas() {
+    	return notasRepetidas; 
+    }
+
+    // RF-10, DIS-02
+    public void setNotasRepetidas(int notasRepetidas) {
+    	this.notasRepetidas = notasRepetidas;
+    }
 }
